@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO — Учебные ресурсы</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #202938;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #172b3a;
+            color: white;
+            padding: 20px 6%;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        a {
+            color: #1672b8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav a {
+            color: white;
+        }
+
+        a:hover {
+            color: #f0a83c;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #f0a83c;
+            outline-offset: 4px;
+            border-radius: 3px;
+        }
+
+        a:active {
+            color: #d97706;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            margin-bottom: 30px;
+        }
+
+        .intro h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #64748b;
+            max-width: 650px;
+        }
+
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .filter-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .filter {
+            padding: 8px 16px;
+            background: #e9eef3;
+            border-radius: 20px;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            position: relative;
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .category {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            font-size: 19px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+            min-height: 66px;
+        }
+
+        .card a {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #172b3a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 900px) {
+            .catalog {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            main {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .intro h2 {
+                font-size: 26px;
+            }
+
+            .catalog {
+                grid-template-columns: 1fr;
+            }
+
+            .card p {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>NEO Academy</h1>
+            <nav aria-label="Основная навигация">
+                <a href="#home">Главная</a>
+                <a href="#catalog">Каталог</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="home">
+        <section class="intro">
+            <h2>Каталог учебных ресурсов</h2>
+            <p>
+                Подборка полезных материалов для изучения веб-разработки,
+                программирования и современных IT-технологий.
+                Изучайте новое и развивайте свои навыки.
+            </p>
+        </section>
+
+        <section class="filters" aria-label="Демонстрационные фильтры">
+            <strong>Категории (демонстрация, фильтры не работают)</strong>
+            <div class="filter-list">
+                <span class="filter">Все ресурсы</span>
+                <span class="filter">HTML</span>
+                <span class="filter">CSS</span>
+                <span class="filter">JavaScript</span>
+                <span class="filter">Программирование</span>
+            </div>
+        </section>
+
+        <section id="catalog" aria-label="Учебные ресурсы">
+            <div class="catalog">
+
+                <article class="card">
+                    <span class="category">HTML</span>
+                    <h3>HTML для начинающих</h3>
+                    <p>Основы HTML, структура страницы и семантическая разметка.</p>
+                    <a href="https://developer.mozilla.org/ru/docs/Web/HTML">Изучить материал →</a>
+                </article>
+
+                <article class="card">
+                    <span class="category">CSS</span>
+                    <h3>Основы CSS</h3>
+                    <p>Стилизация элементов, цвета, шрифты и оформление сайтов.</p>
+                    <a href="https://developer.mozilla.org/ru/docs/Web/CSS">Изучить материал →</a>
+                </article>
+
+                <article class="card">
+                    <span class="category">JavaScript</span>
+                    <h3>JavaScript</h3>
+                    <p>Изучение переменных, функций, условий и логики программирования.</p>
+                    <a href="https://javascript.info/">Изучить материал →</a>
+                </article>
+
+                <article class="card">
+                    <span class="category">Практика</span>
+                    <h3>Flexbox</h3>
+                    <p>Расположение элементов и создание гибких макетов.</p>
+                    <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/">Изучить материал →</a>
+                </article>
+
+                <article class="card">
+                    <span class="category">Практика</span>
+                    <h3>CSS Grid</h3>
+                    <p>Создание адаптивных сеток и двумерных раскладок.</p>
+                    <a href="https://developer.mozilla.org/ru/docs/Web/CSS/CSS_grid_layout">Изучить материал →</a>
+                </article>
+
+                <article class="card">
+                    <span class="category">Инструменты</span>
+                    <h3>Git и GitHub</h3>
+                    <p>Контроль версий, работа с репозиториями и сохранение проектов.</p>
+                    <a href="https://docs.github.com/ru">Изучить материал →</a>
+                </article>
+
+                <article class="card">
+                    <span class="category">Обучение</span>
+                    <h3>FreeCodeCamp</h3>
+                    <p>Практические задания и интерактивное обучение веб-разработке.</p>
+                    <a href="https://www.freecodecamp.org/">Изучить материал →</a>
+                </article>
+
+                <article class="card">
+                    <span class="category">Обучение</span>
+                    <h3>W3Schools</h3>
+                    <p>Простые объяснения и примеры HTML, CSS и JavaScript.</p>
+                    <a href="https://www.w3schools.com/">Изучить материал →</a>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacts">
+        <p>© 2026 NEO Academy. Учись и развивайся!</p>
+    </footer>
+
+</body>
+</html>
+```
